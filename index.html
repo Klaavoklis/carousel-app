@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  />
+  <title>The AI Identity Carousel — Blueprint</title>
+  <meta name="description" content="A complete strategic system for creating identity-driven, AI-generated carousels." />
+  <meta name="author" content="The AI Creator Academy" />
+  <meta property="og:title" content="The AI Identity Carousel — Blueprint" />
+  <meta property="og:description" content="A complete strategic system for creating identity-driven, AI-generated carousels." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://github.com/Klaavoklis/course1-assets/blob/main/carousel.png?raw=true" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --text: #ffffff;
+      --muted: #cfcfcf;
+      --card: #111111;
+      --card-2: #151515;
+      --blue: #4A90E2;
+      --blue-2: #3f7fc7;
+      --border: #262626;
+      --glow: 0 0 0px rgba(74,144,226,0), 0 0 0px rgba(74,144,226,0);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji','Segoe UI Emoji';
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(1100px, 92vw);
+      margin: 0 auto;
+      padding: 24px 0 120px;
+    }
+
+    /* Sticky progress bar */
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.85), rgba(10,10,10,0.6));
+      backdrop-filter: saturate(1.2) blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0 8px;
+      display: none; /* becomes flex after start */
+    }
+    .progress-inner {
+      width: min(1100px, 92vw);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: #1c1c1c;
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px #181818;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), #7ab5ff);
+      transition: width 480ms cubic-bezier(.2,.7,.1,1);
+    }
+    .progress-label {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+
+    /* Welcome Screen */
+    .welcome {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 64px 0 96px;
+      position: relative;
+      overflow: hidden;
+    }
+    .welcome .bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .12;
+      filter: saturate(0.9) contrast(1.1) brightness(.9);
+      pointer-events: none;
+    }
+    .welcome-mask {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(1200px 600px at 50% 20%, rgba(74,144,226,.16), transparent 60%),
+                  radial-gradient(600px 400px at 90% 90%, rgba(74,144,226,.08), transparent 60%);
+      pointer-events: none;
+    }
+    .welcome-card {
+      width: min(1100px, 92vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: min(5vw, 48px);
+      backdrop-filter: saturate(1.2) blur(4px);
+      box-shadow: 0 30px 60px rgba(0,0,0,.35);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn .7s ease-out both;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.2vw, 42px);
+      line-height: 1.15;
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: clamp(14px, 1.8vw, 18px);
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .welcome-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn {
+      --padx: 18px;
+      --pady: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: var(--pady) var(--padx);
+      border-radius: 12px;
+      background: var(--blue);
+      color: #071524;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.08);
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      box-shadow: var(--glow);
+      will-change: transform, box-shadow;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--blue-2);
+      box-shadow: 0 12px 28px rgba(74,144,226,.22), 0 2px 6px rgba(74,144,226,.18);
+    }
+    
+    /* Custom Video Controls */
+    .media {
+        position: relative;
+    }
+    .video-controls {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 14px;
+        background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.3), transparent);
+        border-bottom-left-radius: 14px;
+        border-bottom-right-radius: 14px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+    .media:hover .video-controls, .media.video-active .video-controls {
+        opacity: 1;
+        pointer-events: all;
+    }
+    .control-btn {
+        background: transparent;
+        border: none;
+        padding: 6px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(30,30,30,0.6);
+        backdrop-filter: blur(4px);
+    }
+    .control-btn:hover {
+        background: rgba(50,50,50,0.8);
+    }
+    .control-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: white;
+    }
+    .video-progress-bar-container {
+        flex: 1;
+        height: 5px;
+        background: rgba(255,255,255,0.25);
+        border-radius: 99px;
+        overflow: hidden;
+        cursor: pointer;
+    }
+    .video-progress-fill {
+        width: 0%;
+        height: 100%;
+        background: var(--blue);
+        border-radius: 99px;
+        pointer-events: none;
+    }
+
+    /* Pages + layout */
+    .pages { display: none; }
+    .page {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fadeIn .5s ease-out forwards;
+      padding-top: 10px;
+    }
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #111111, #0e0e0e);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(16px, 2.4vw, 28px);
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+    .grid.cols-2 { grid-template-columns: 1fr; }
+    @media (min-width: 980px) {
+      .grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    h2 {
+      font-size: clamp(22px, 3.2vw, 30px);
+      line-height: 1.22;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: clamp(18px, 2.2vw, 22px);
+      margin: 24px 0 8px;
+    }
+    p { margin: 10px 0 12px; color: #eaeaea; }
+    ul, ol { margin: 8px 0 12px 20px; padding-left: 20px; color: #ededed; }
+    li { margin: 6px 0; }
+    
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .media {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #0c0c0c;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    .media img, .media video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .media video {
+      background: #000;
+      outline: none;
+    }
+
+    .callout {
+      border: 1px solid var(--border);
+      background: #0e0e0e;
+      border-left: 3px solid var(--blue);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 16px 0;
+      color: #e8e8e8;
+    }
+    .callout .label {
+      font-weight: 700;
+      color: #9ac8ff;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 4px;
+      display: block;
+    }
+     .action-step {
+      border: 1px dashed #334a62;
+      background: rgba(74, 144, 226, 0.05);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 20px 0;
+    }
+    .action-step .label {
+        font-weight: 700;
+        color: #8ec0ff;
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        font-size: 12px;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    /* Prompt boxes */
+    .prompt-box {
+      position: relative;
+      background: #0e0f12;
+      border: 1px solid #1f2a36;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #1f2a36;
+      background: linear-gradient(180deg, rgba(74,144,226,0.08), rgba(74,144,226,0.06));
+    }
+    .prompt-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #a3d0ff;
+    }
+    .prompt-body {
+      padding: 14px;
+      overflow-x: auto;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #e8f1ff;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .copy-btn {
+      border: 1px solid rgba(74, 144, 226, 0.4);
+      background: rgba(74, 144, 226, 0.15);
+      color: #cce1ff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .copy-btn:hover {
+      background: rgba(74, 144, 226, 0.25);
+      border-color: rgba(74, 144, 226, 0.6);
+    }
+    
+    /* Nav controls */
+    .nav-rail {
+      position: sticky;
+      bottom: 0;
+      inset-inline: 0;
+      background: linear-gradient(to top, rgba(10,10,10,1), rgba(10,10,10,0.85));
+      padding: 18px 0 22px;
+      border-top: 1px solid var(--border);
+      z-index: 999;
+      display: none; /* becomes flex after start */
+    }
+    .nav-inner {
+      width: min(1100px, 92vw);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-left, .nav-right { display: flex; align-items: center; gap: 10px; }
+    .pager {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+    .btn[disabled] {
+      opacity: .4;
+      pointer-events: none;
+      filter: grayscale(0.5);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome -->
+  <section class="welcome" id="welcome">
+    <video id="bgVideo" class="bg-video" autoplay muted loop playsinline preload="auto" src="https://github.com/Klaavoklis/course1-assets/raw/refs/heads/main/intro1.mp4"></video>
+    <div class="welcome-mask" aria-hidden="true"></div>
+
+    <div class="welcome-card">
+      <div class="eyebrow">AI Content Creator Academy</div>
+      <h1>The AI Identity Carousel</h1>
+      <div class="subtitle">A complete strategic system for creating identity-driven, AI-generated carousels that dominate short-form feeds.</div>
+
+      <div class="media" style="margin:14px auto 28px; border-radius: 16px; max-width: 80%;" data-video-player>
+        <video id="mainVideo" loop playsinline preload="auto" src="https://github.com/Klaavoklis/course1-assets/raw/refs/heads/main/intro1.mp4"></video>
+        <div class="video-controls">
+            <button class="control-btn" data-play-pause aria-label="Play/Pause"></button>
+            <div class="video-progress-bar-container" data-progress-bar>
+                <div class="video-progress-fill" data-progress-fill></div>
+            </div>
+            <button class="control-btn" data-mute aria-label="Mute/Unmute"></button>
+        </div>
+      </div>
+
+      <div class="welcome-actions">
+        <button class="btn" id="startBtn" aria-label="Begin Blueprint">▶ Begin Blueprint</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Progress -->
+  <div class="progress-wrap" id="progressWrap" role="region" aria-label="Blueprint progress">
+    <div class="progress-inner">
+      <div class="progress-bar" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-label" id="progressText">0%</div>
+    </div>
+  </div>
+
+  <!-- Pages -->
+  <main class="pages" id="pages" aria-live="polite">
+    <div class="container">
+
+      <!-- PAGE 1: Overview: The Core Mechanism -->
+      <section class="page" data-title="Overview: The Core Mechanism">
+        <div class="card reveal">
+          <h2>1. Overview: The Core Mechanism</h2>
+          <h3>1.1 The Mechanism Behind the Madness</h3>
+          <p>The AI Identity Carousel isn't just another viral gimmick; it's a self-propelling content engine, a short-form video format that connects personal traits to surreal, AI-generated outcomes. After thoroughly analyzing hundreds of these carousel videos, we found that two formats constantly outperformed others.</p>
+          <p>At its core, the format follows two simple and devastatingly effective loops:</p>
+          <ul>
+            <li>"Your [Personal Category] is Your [Outcome]."</li>
+            <li>"You can only choose one, what do you choose?"</li>
+          </ul>
+          <p>The viewer doesn't just watch the content; they wait to see themselves in it. That anticipation transforms a passive scroll into active participation, spiking retention and replay rate. The result: Massive audience engagement, minimal creative effort, and infinite scalability.</p>
+          <div class="media reveal"><img alt="AI Identity Carousel Example" src="https://github.com/Klaavoklis/course1-assets/blob/main/carousel.png?raw=true" /></div>
+          <div class="callout reveal"><span class="label">Insight</span>Curiosity creates attention, identity locks it, and surrealism keeps it looping.</div>
+
+          <h3>1.2 The Psychology of the Carousel</h3>
+          <p>Every successful carousel exploits three primal instincts:</p>
+          <ul>
+            <li><strong>Curiosity:</strong> "What will mine be?" Viewers stay hooked, waiting for their identity to appear.</li>
+            <li><strong>Identity Validation:</strong> "That one's me, and it's awesome." When people feel represented positively, they comment, tag friends, and share.</li>
+            <li><strong>Vicarious Experience:</strong> "That could be my life." The surrealism of AI imagery lets audiences experience impossible worlds, luxury, fantasy, chaos, without realism's limits.</li>
+          </ul>
+          <p>Each video feels like a personal fortune, a mini simulation of status, fantasy, or emotion tailored to the viewer's identity marker.</p>
+          <div class="callout reveal"><span class="label">Insight</span>The carousel turns personality into content currency.</div>
+          
+          <h3>1.3 The Visual Formula</h3>
+          <p>The visuals are the heartbeat of the format. Each sequence features bold, impossible AI scenes rendered in first-person POV to make the viewer feel inside the experience.</p>
+          <p>Examples include:</p>
+          <ul>
+              <li>Reaching into an ocean made of gold watches.</li>
+              <li>Walking through a bedroom built from macaroni and cheese.</li>
+              <li>Driving a car through cotton-candy clouds.</li>
+          </ul>
+          <div class="media reveal"><img alt="Surreal AI Visual Example" src="https://github.com/Klaavoklis/course1-assets/blob/main/visual.png?raw=true" /></div>
+          <p>These impossible but tactile scenes create a dream-logic realism that's perfect for AI generators. The POV perspective is key; it transforms synthetic imagery into something visceral.</p>
+          <div class="callout reveal"><span class="label">Creator Note</span>You're not showing a world; you're letting the viewer live inside it for three seconds.</div>
+
+          <h3>1.4 The System Loop</h3>
+          <p>The real genius isn't in any single video; it's in the replication loop. Once you understand the structure, it's infinitely repeatable:</p>
+          <ol>
+              <li>Choose a universal category - "Birth months" perform best.</li>
+              <li>Generate surreal counterparts - turn each category into an absurd or aspirational world.</li>
+              <li>Render using AI tools - we suggest Google Veo 3.</li>
+              <li>Sequence and label - create a looping montage with clear captions.</li>
+              <li>Post and repeat - change one variable and the format regenerates itself.</li>
+          </ol>
+          <p>This cycle makes the AI Identity Carousel a low-effort, high-return system—ideal for creators, agencies, or communities producing at scale.</p>
+          <div class="callout reveal"><span class="label">Insight</span>Structure breeds chaos that feels fresh every time.</div>
+
+          <h3>1.5 Strategic Summary</h3>
+          <p>The AI Identity Carousel thrives because it merges interactivity with automation. It's not just visually stimulating—it's personally involving, which makes it algorithmically unstoppable.</p>
+          <p>Every viewer sees *their* identity. Every creator sees exponential reach. And the algorithm sees an engagement pattern it can't resist.</p>
+          <div class="media reveal"><img alt="Algorithm Engagement Loop" src="https://github.com/Klaavoklis/course1-assets/blob/main/algorithm.png?raw=true" /></div>
+          <div class="callout reveal"><span class="label">Creator Note</span>Identity is the new storytelling language, and this format speaks it fluently.</div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: Viral Breakdown: Why It Works -->
+      <section class="page" data-title="Viral Breakdown: Why It Works">
+        <div class="card reveal">
+          <h2>2. Viral Breakdown: Why It Works</h2>
+          <h3>2.1 The Hook, Curiosity as a Trap</h3>
+          <p>The AI Identity Carousel opens with a single phrase that can stop any thumb in motion: "Your Birth Month is Your ..." It's a perfect curiosity-gap hook, a personalized question disguised as entertainment.</p>
+          <p>The viewer instantly commits to watching until their category appears. The surreal visuals—a floating castle made of chocolate or a mansion carved from ice—serve as a pattern interrupt, cutting through the noise of talking heads and skits. Every scroll-stopping frame whispers one message: "Keep watching. Yours is next."</p>
+          <div class="callout reveal"><span class="label">Insight</span>The audience doesn't just want to know what's next—they need to know what's theirs.</div>
+
+          <h3>2.2 The Emotional Rollercoaster</h3>
+          <p>Each carousel is an algorithmic mood swing. It bounces between awe, humor, and desire in rapid succession.</p>
+          <ul>
+            <li><strong>Awe:</strong> Crystal palaces, flower oceans, glowing landscapes that feel cinematic and impossible.</li>
+            <li><strong>Humor:</strong> Outrageous or grotesque scenes, like "the fart room" or "toenail ocean," that trigger disgust and disbelief.</li>
+            <li><strong>Desire:</strong> Scenarios that simulate luxury or comfort—endless snacks, designer closets, dream bedrooms.</li>
+          </ul>
+          <p>This cocktail keeps the dopamine loop spinning. Viewers experience micro-bursts of surprise, delight, and envy, all in under 10 seconds, for a minute straight.</p>
+          <div class="callout reveal"><span class="label">Insight</span>Emotion volatility equals retention stability.</div>
+          
+          <h3>2.3 Algorithmic Dominance</h3>
+          <p>The format isn't just creative; it's engineered for algorithmic survival.</p>
+          <ul>
+              <li><strong>Watch Time:</strong> Viewers rarely exit early; everyone waits for their turn. This guarantees near-100% retention, one of TikTok's strongest ranking signals.</li>
+              <li><strong>Engagement Farming:</strong> Every caption invites participation "Comment which one you got," "Which snack would you choose?", creating thousands of organic replies.</li>
+              <li><strong>Shareability:</strong> Built-in social spread. Friends tag each other, compare results, and re-watch to check others' reactions.</li>
+          </ul>
+          <p>Each metric amplifies the next. The algorithm sees a loop of high retention + massive comments + shares = exponential reach.</p>
+          <div class="callout reveal"><span class="label">Creator Note</span>You're not hacking the algorithm; you're feeding it what it already loves.</div>
+
+          <h3>2.4 Efficiency and Scalability</h3>
+          <p>Once the workflow is established, the carousel becomes a perpetual content machine. No cameras. No actors. No filming. Just idea → prompt generation → upload.</p>
+          <div class="media reveal"><img alt="Content creation workflow" src="https://github.com/Klaavoklis/course1-assets/blob/main/workflow.png?raw=true" /></div>
+          <p>Because each new video only swaps the category or theme, creators can mass-produce fresh variations in hours. The simplicity invites iteration, and iteration breeds dominance.</p>
+          <div class="callout reveal"><span class="label">Insight</span>Repetition is not redundancy; it's reinforcement.</div>
+          
+          <h3>2.5 Key Takeaway</h3>
+          <p>Virality here is not random. It's the direct result of predictable human triggers meeting programmable media systems. Curiosity, validation, and repetition converge into a loop that no viewer, and no algorithm, can easily escape.</p>
+          <div class="callout reveal"><span class="label">Creator Note</span>You're not chasing viral moments; you're engineering them at scale.</div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: Format Anatomy -->
+      <section class="page" data-title="Format Anatomy">
+        <div class="card reveal">
+          <h2>3. Format Anatomy: The Structure of Engagement</h2>
+          <h3>3.1 The Opening Strike</h3>
+          <p>Every second matters, and the first three are lethal. The video opens with a bold, centered line of text, a clear, unmissable premise that tells the viewer exactly what's coming. Examples include:</p>
+          <ul>
+            <li>"YOUR BIRTH MONTH, YOUR BEDROOM."</li>
+            <li>"YOU GET ONE SNACK FOR LIFE... CHOOSE WISELY."</li>
+          </ul>
+          <p>This headline functions like a digital flare: visible, declarative, and impossible to ignore. There's no buildup, no intro, no wasted motion. The hook *is* the opening. By stating the rules of the game instantly, the viewer's brain locks in: "Okay, I understand what's happening, now I need to see mine." This anticipation is what drives retention through the roof.</p>
+          <div class="callout reveal"><span class="label">Insight</span>You're not teasing curiosity; you're handing it to them and daring them to look away.</div>
+
+          <h3>3.2 The Carousel Core</h3>
+          <p>After the opening statement, the video dives into a rhythmic sequence of reveals—the carousel loop. Each category or identity segment (e.g., January, February, or specific snack brands) appears on-screen with its own short text label, followed by its AI-generated visual payoff. The pacing is tight: 3-6 seconds per reveal, just long enough for the image to register before the next one hits.</p>
+          <p>Structurally, it's formulaic: [Label → Visual Reveal] × N. Usually x 12 for months, or ×8-10 for other categories. This mechanical repetition is what makes the format scalable; the creator can replace the dataset (months, colors, foods) without reinventing the visual grammar. Each reveal lands like a slot machine pull: rapid, satisfying, and addictive.</p>
+          <div class="callout reveal"><span class="label">Insight</span>Predictable rhythm, unpredictable outcomes: the brain's favorite contradiction.</div>
+          
+          <h3>3.3 The Ending, Built to Loop</h3>
+          <p>The final moments are abrupt by design. Most videos cut off immediately after the last category, no outro, no fade, no closure. This triggers two reflexes simultaneously:</p>
+          <ul>
+              <li><strong>Rewatch Reflex:</strong> The viewer instantly scrolls back up to recheck their result.</li>
+              <li><strong>Comment Reflex:</strong> They drop a comment to anchor their identity: "I'm April why mine so ugly," or "No way February wins again."</li>
+          </ul>
+          <p>Sometimes, creators reinforce this behavior with a simple text prompt: "Comment yours below".</p>
+          <div class="media reveal"><img alt="TikTok comment section example" src="https://github.com/Klaavoklis/course1-assets/blob/main/comments.png?raw=true" /></div>
+          <p>The absence of closure keeps the engagement cycle open-ended; the viewer either loops or speaks.</p>
+          <div class="callout reveal"><span class="label">Creator Note</span>Loops don't end—they breathe.</div>
+
+          <h3>3.4 The Sound Design</h3>
+          <p>If visuals capture attention, audio seals immersion. Most Identity Carousel videos use diegetic ASMR soundscapes, the natural, tactile sounds that match the imagery. A pile of gold watches clinks softly. Popcorn machines crackle and pop. Jelly oceans squish and ripple. These sensory layers are not random. They create a satisfaction loop, a form of digital synesthesia that makes each visual *feel* real.</p>
+          <p>When done right, the viewer doesn't just see the content; they *hear themselves inside it*. That illusion of physical presence is one of the strongest engagement triggers on short-form platforms. You don't even need the image, just listen:</p>
+          <div class="media reveal" data-audio-player style="padding: 0 16px; background-color: var(--card-2);">
+            <audio src="https://github.com/Klaavoklis/course1-assets/raw/refs/heads/main/audio.mp3" preload="auto" style="display: none;"></audio>
+            <div class="video-controls" style="position: static; opacity: 1; pointer-events: all; background: transparent; padding: 12px 0px;">
+                <button class="control-btn" data-play-pause aria-label="Play/Pause"></button>
+                <div class="video-progress-bar-container" data-progress-bar>
+                    <div class="video-progress-fill" data-progress-fill></div>
+                </div>
+                <button class="control-btn" data-mute aria-label="Mute/Unmute"></button>
+            </div>
+          </div>
+          <div class="callout reveal"><span class="label">Insight</span>The ear validates what the eye wants to believe.</div>
+          
+          <h3>3.5 The Runtime Equation</h3>
+          <p>The optimal runtime is at least 60 seconds. TikTok only rewards creators for videos that exceed the 60-second mark, making runtime not just a creative decision, but a revenue multiplier.</p>
+          <ul>
+              <li><strong>Under 60 seconds:</strong> Ineligible for payout. The video might perform, but it earns nothing.</li>
+              <li><strong>60-70 seconds:</strong> The new gold zone. This range triggers the Creator Rewards system while maintaining strong viewer retention.</li>
+              <li><strong>Over 75 seconds:</strong> Watch rates decline sharply; only extend beyond one minute if storytelling requires it.</li>
+          </ul>
+          <p>A 60-second loop is the sweet spot; make it feel like 45. Long enough to meet payout thresholds, but still fast, rhythmic, and rewatchable.</p>
+          <div class="callout reveal"><span class="label">Creator Note</span>Speed is a rhythm, not a race. Sixty seconds that feel like forty-five is perfection.</div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: Tools & AI Stack -->
+      <section class="page" data-title="Tools & AI Stack">
+        <div class="card reveal">
+          <h2>4. Tools & AI Stack: The Creator's Engine Room</h2>
+          <h3>4.1 Core Visuals Engine, Google Veo 3</h3>
+          <p>Use <strong>Google Veo 3</strong> for everything. It's a next-generation AI video generator capable of creating full cinematic scenes directly from text, no separate image, motion, or sound pipeline required. Veo 3 combines visual generation, motion control, and audio realism in one step.</p>
+          <p>Each prompt produces a fully rendered video with synchronized ASMR-like sound by default: water splashes, crystal chimes, crunching textures, and ambient hums that match the visuals automatically. This eliminates the need for separate sound design or external editing. Every video emerges ready for TikTok upload: polished, immersive, and loopable.</p>
+          <div class="media reveal"><img alt="Google Veo 3 Interface" src="https://github.com/Klaavoklis/course1-assets/blob/main/veo3.png?raw=true" /></div>
+          <div class="callout reveal"><span class="label">Insight</span>One prompt. One render. One ready-to-upload scene.</div>
+
+          <h3>4.2 Voice & Sounds</h3>
+          <p>While Veo automatically embeds ambient ASMR audio, adding a voice overlay can make your videos hit harder, especially for narrative or emotional formats. <strong>Recommended Tool: ElevenLabs.</strong> It delivers studio-quality, natural voiceovers that blend perfectly over Veo's base sound. Use it for whispering, mysterious, or storytelling tones.</p>
+          <p>However, any voice tool works. Play.ht, Descript, or CapCut's built-in AI voice are all valid options if they match your tone and workflow.</p>
+          <div class="media reveal"><img alt="ElevenLabs Interface" src="https://github.com/Klaavoklis/course1-assets/blob/main/11labs.png?raw=true" /></div>
+          <div class="callout reveal"><span class="label">Creator Note</span>Veo 3 builds the atmosphere; your voice gives it personality.</div>
+          
+          <h3>4.3 Editing & Assembly</h3>
+          <p><strong>Editing Platform: CapCut.</strong> CapCut is the native ecosystem for this format, used by nearly every viral AI video creator. You'll use it to:</p>
+          <ul>
+              <li>Sequence the AI clips in the correct loop order.</li>
+              <li>Add text overlays (category labels, titles).</li>
+              <li>Integrate the voiceover files.</li>
+              <li>Export the final video.</li>
+          </ul>
+          <div class="media reveal"><img alt="CapCut Interface" src="https://github.com/Klaavoklis/course1-assets/blob/main/capcut.png?raw=true" /></div>
+          <p>Its mobile-first interface allows rapid publishing directly to TikTok, eliminating friction between creation and upload, a key factor in maintaining momentum during trend cycles.</p>
+          <div class="callout reveal"><span class="label">Insight</span>Speed to post is your greatest algorithmic weapon.</div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: Production Guide -->
+      <section class="page" data-title="Step-by-Step Production Guide">
+        <div class="card reveal">
+          <h2>5. Step-by-Step Production Guide: Building the Carousel System</h2>
+          <h3>5.1 Phase 1: AI-Powered Ideation</h3>
+          <p>Before generating visuals, you need a concept that blends identity and fantasy. Instead of guessing, use AI to systematically produce dozens of trend-ready ideas in minutes.</p>
+          <h4>Step 1: Define the Framework</h4>
+          <p>All carousels are built from two parts:</p>
+          <ul>
+            <li><strong>Identity Set:</strong> the personal category (e.g., birth month, color, zodiac sign, age).</li>
+            <li><strong>Outcome:</strong> the surreal or emotional payoff (e.g., your snack, your pet, your bedroom, your superpower).</li>
+          </ul>
+          <h4>Step 2: Use AI to Generate Concept Lists</h4>
+          <p>Open your AI assistant (ChatGPT, Claude, or Gemini) and paste the following prompt:</p>
+          <div class="prompt-box reveal">
+            <div class="prompt-head">
+              <div class="prompt-title">Prompt for Idea Generation</div><button class="copy-btn">Copy</button>
+            </div>
+            <div class="prompt-body"><pre>"You are an expert viral-content strategist. Generate 25 viral and engaging ideas for the AI Identity Carousel videos for TikTok. Each idea must follow this formula: 'Your Birth Month = Your [OUTCOME]'."</pre></div>
+          </div>
+          <h4>Step 3: Refine with AI</h4>
+          <p>Feed your favorite ideas back into AI for refinement:</p>
+          <div class="prompt-box reveal">
+            <div class="prompt-head">
+              <div class="prompt-title">Refinement Prompt</div><button class="copy-btn">Copy</button>
+            </div>
+            <div class="prompt-body"><pre>"Generate 12 visual scene description prompts for generating the scene with AI, that represents (this idea) in a TikTok carousel. Each prompt should include the POV, the scene description, atmosphere and sound effects."</pre></div>
+          </div>
+          <p>This converts abstract ideas into visual blueprints ready for generation in Veo 3.</p>
+          <div class="media reveal" data-video-player><video playsinline preload="auto" src="https://github.com/Klaavoklis/course1-assets/raw/refs/heads/main/chatgpt1.mp4"></video><div class="video-controls"><button class="control-btn" data-play-pause></button><div class="video-progress-bar-container" data-progress-bar><div class="video-progress-fill" data-progress-fill></div></div><button class="control-btn" data-mute></button></div></div>
+          <div class="callout reveal"><span class="label">Insight</span>Ideation isn't random; it's formulaic when framed correctly.</div>
+
+          <h3>5.2 Phase 2: Visual Generation with Google Veo 3</h3>
+          <p>Once your concept is locked, you'll build its entire visual world inside Google Veo 3. No separate image generator, no animation software, no sound-design stack. Veo 3's multimodal engine handles scene creation, motion, lighting, texture, and ASMR audio in a single generation.</p>
+          <p>Each carousel video should last 60-70 seconds in total (to qualify for TikTok Creator Rewards). Break it into 10-12 micro-scenes, each 5-8 seconds long, tied to your chosen categories.</p>
+          <h4>Step 1: Prompt Your Scenes</h4>
+          <p>Veo 3 understands cinematic direction. Describe what you want the viewer to feel, not just what they should see. <strong>Pro Tip:</strong> Use sensory verbs: glowing, dripping, cracking, humming, flickering. Veo 3's physics-aware model responds best when your language carries texture. Use the prompt generated by your AI assistant and refine for the perfect result.</p>
+          <p>Each scene exports with its own ASMR sound layer automatically generated, matching every visual event with real-time sound design (crystal chime, water drop, paper rustle, etc.).</p>
+          <div class="media reveal" data-video-player><video playsinline preload="auto" src="https://github.com/Klaavoklis/course1-assets/raw/refs/heads/main/gemini.mp4"></video><div class="video-controls"><button class="control-btn" data-play-pause></button><div class="video-progress-bar-container" data-progress-bar><div class="video-progress-fill" data-progress-fill></div></div><button class="control-btn" data-mute></button></div></div>
+          <div class="callout reveal"><span class="label">Creator Note</span>Write for sensations, not sentences; Veo translates language into texture.</div>
+
+          <h3>5.3 Phase 3: Voice Overlay & Audio Polish</h3>
+          <p>While Veo 3 already includes realistic environmental audio, adding voice narration can dramatically increase emotional impact and retention. <strong>Recommended Tool: ElevenLabs.</strong> Use ElevenLabs to record or generate your narration. It provides studio-grade voices that sound natural, expressive, and cinematic. You can paste your script directly, apply pauses and pacing controls, and export in WAV or MP3.</p>
+          <div class="media reveal" data-video-player><video playsinline preload="auto" src="https://github.com/Klaavoklis/course1-assets/raw/refs/heads/main/11video.mp4"></video><div class="video-controls"><button class="control-btn" data-play-pause></button><div class="video-progress-bar-container" data-progress-bar><div class="video-progress-fill" data-progress-fill></div></div><button class="control-btn" data-mute></button></div></div>
+          <h4>Integration Workflow:</h4>
+          <ol>
+              <li>Generate your full video in Veo 3 (ASMR included).</li>
+              <li>Export your voice track from ElevenLabs (or chosen tool).</li>
+              <li>Combine them in CapCut or TikTok's editor.</li>
+              <li>Balance the voice slightly above the ASMR layer (≈ -8 dB background, -3 dB voice).</li>
+          </ol>
+          <p><strong>Rule:</strong> Keep the original Veo ASMR under your narration; it gives dimension and realism without overpowering the voice.</p>
+          <div class="callout reveal"><span class="label">Insight</span>Never silence your environment. The soundscape sells the illusion.</div>
+
+          <h3>5.4 Phase 4: Assembly in CapCut</h3>
+          <p>CapCut is where everything comes together. You'll build your video in under 10 minutes once you're familiar with the process.</p>
+          <h4>Assembly Checklist:</h4>
+          <ul>
+              <li>Import all AI-generated clips.</li>
+              <li>Add your main hook text in the first 2 seconds ("Your Birth Month is Your Bedroom").</li>
+              <li>Add text overlays for each category (e.g., "JANUARY," "FEBRUARY") synced to each clip.</li>
+              <li>Layer specific ASMR sound effects for each segment.</li>
+              <li>Add a subtle, non-distracting background track for pacing if desired.</li>
+              <li>Test the timing; each category should feel like a clean visual beat, not a blur.</li>
+              <li>Keep typography consistent and clean: bold sans-serif fonts like Montserrat or TikTok default. No drop shadows, no heavy effects. Let the visuals do the talking.</li>
+          </ul>
+          <div class="media reveal" data-video-player><video playsinline preload="auto" src="https://github.com/Klaavoklis/course1-assets/raw/refs/heads/main/capcuttutorial.mp4"></video><div class="video-controls"><button class="control-btn" data-play-pause></button><div class="video-progress-bar-container" data-progress-bar><div class="video-progress-fill" data-progress-fill></div></div><button class="control-btn" data-mute></button></div></div>
+
+          <h3>5.5 Phase 5: Export & Launch</h3>
+          <p>When the carousel is ready, finalize it with creator precision.</p>
+          <h4>Export Settings:</h4>
+          <ul>
+            <li>Format: 9:16 (vertical)</li>
+            <li>Resolution: 1080p or 2K</li>
+            <li>Frame Rate: 24-30fps</li>
+          </ul>
+          <p>These specs keep your file lightweight but crisp, perfect for TikTok, Reels, and Shorts.</p>
+          <h4>Posting Formula:</h4>
+          <p><strong>Caption:</strong> "Which one did you get? Let me know in the comments! #aiart #birthmonth #satisfying"</p>
+          <p><strong>Timing:</strong> Post during peak feed hours (evenings, weekends).</p>
+          <p><strong>Engagement Cue:</strong> Always ask viewers to "comment yours" or "tag your month."</p>
+          <div class="callout reveal"><span class="label">Insight</span>Every post is a controlled experiment. Treat metrics like data, not luck.</div>
+
+          <h3>5.6 Phase 6: Repeat & Iterate</h3>
+          <p>Once the first carousel performs, duplicate the system. Change only the variables: New theme, same formula. New soundtrack, same pacing. New textures, same loop. The identity-carousel structure is infinitely adaptable. Treat it like a factory, not a project.</p>
+          <div class="callout reveal"><span class="label">Creator Note</span>Consistency isn't repetition; it's optimization at scale.</div>
+        </div>
+      </section>
+
+      <!-- PAGE 6: Monetization Path -->
+      <section class="page" data-title="Monetization Path">
+        <div class="card reveal">
+          <h2>6. Monetization Path: Turning Views Into Income</h2>
+          <h3>6.1 The Organic Growth Funnel</h3>
+          <p>The main revenue stream for AI Identity Carousel creators is the TikTok Creator Rewards Program, the payout system that directly compensates you for generating watch time on videos longer than 60 seconds.</p>
+          <div class="media reveal"><img alt="TikTok Creator Rewards Program interface" src="https://github.com/Klaavoklis/course1-assets/blob/main/tiktok.png?raw=true" /></div>
+          <p>This is not about brand deals or sponsorships. It's about pure attention monetization, getting paid for every view your content attracts. When executed properly, each Carousel video becomes a micro passive-income asset: a one-minute AI-generated short that earns money indefinitely as long as it continues to rack up views.</p>
+          <div class="media reveal"><img alt="Creator Rewards Payouts" src="https://github.com/Klaavoklis/course1-assets/blob/main/rewards.png?raw=true" /></div>
+          <div class="callout reveal"><span class="label">Insight</span>Attention is the new dividend. Each view is a micro-payment for relevance.</div>
+
+          <h3>6.2 How It Works</h3>
+          <p>TikTok's algorithm rewards two things:</p>
+          <ul>
+            <li><strong>Completion rate:</strong> how many people watch your video to the end.</li>
+            <li><strong>Total playtime:</strong> how many seconds of viewing time your content generates across all users.</li>
+          </ul>
+          <p>Identity Carousels naturally excel at both: Viewers watch to find their "result." Many rewatch or tag friends, boosting total watch time. Each full-view past 60 seconds equals real Creator Fund payout. With consistent output, a single creator can scale dozens of videos, each acting as a self-contained income source.</p>
+          <div class="callout reveal"><span class="label">Creator Note</span>Each carousel is an automated worker, earning while you sleep.</div>
+
+          <h3>6.3 The Algorithmic Advantage</h3>
+          <p>The Identity Carousel format is engineered for payout success:</p>
+          <ul>
+              <li>60+ second runtime ensures Creator Reward eligibility.</li>
+              <li>Built-in curiosity loops guarantee full retention.</li>
+              <li>High replay and comment rates feed TikTok's engagement algorithm.</li>
+              <li>Fast production cycle means you can post daily without burnout.</li>
+          </ul>
+          <p>Every Carousel is both content and commodity, an entertainment product that doubles as a digital dividend.</p>
+
+          <h3>6.4 Next Steps: Systemize and Scale</h3>
+          <p>Your goal isn't to go viral once. Your goal is to build a <strong>view farm</strong>, a repeatable system of AI-generated, monetizable videos that feed the Creator Rewards pipeline week after week. Once your channel begins generating consistent income, layer on additional revenue streams:</p>
+          <ul>
+              <li>Compilation uploads to YouTube for ad revenue.</li>
+              <li>Digital product sales for active creators.</li>
+              <li>Affiliate partnerships as secondary profit streams.</li>
+          </ul>
+          <p>But it all starts with one metric: <strong>paid TikTok views.</strong></p>
+          <div class="callout reveal"><span class="label">Creator Note</span>Consistency scales faster than luck. Build systems, not flukes.</div>
+        </div>
+      </section>
+
+      <!-- PAGE 7: Risk & Saturation Warning -->
+      <section class="page" data-title="Risk & Saturation Warning">
+        <div class="card reveal">
+          <h2>7. Risk & Saturation Warning: Navigating the Plateau</h2>
+          <h3>7.1 The Current Landscape</h3>
+          <p>The "birth month" variant of the AI Identity Carousel has reached its saturation point. What was once novel is now ubiquitous; every scroll reveals the same looping format, same categories, same structure. The novelty curve is flattening, and the algorithm is responding accordingly. Engagement rates are declining, particularly on recycled ideas. However, this doesn't mean the Identity Carousel itself is dying. The format remains powerful; only the surface layer is fatigued. Think of it as a mine where one tunnel has collapsed, but the mountain is still full of gold.</p>
+          <div class="callout reveal"><span class="label">Insight</span>Trends don't die; they shed skin. The core format stays alive.</div>
+
+          <h3>7.2 The Saturation Signals</h3>
+          <p>Smart creators monitor the terrain before it shifts. Here are the early-warning signs that a format is nearing decay:</p>
+          <ul>
+            <li><strong>Declining Comment-to-View Ratio:</strong> When viewers stop commenting on their results ("I'm July!"), the emotional payoff is gone. The identity loop has broken.</li>
+            <li><strong>Stagnant Share Growth:</strong> When videos stop being sent to friends for comparison, virality stalls.</li>
+            <li><strong>Rise of Parody Content:</strong> When others begin mocking or remixing the trend, it signals cultural burnout. Irony replaces sincerity, and audiences move on.</li>
+            <li><strong>Algorithmic Downgrades:</strong> When identical formats flood the platform, distribution tightens. The algorithm begins rewarding originality again, punishing repetition.</li>
+          </ul>
+
+          <h3>7.3 The Pivot Protocol</h3>
+          <p>The possibilities with this video format are endless, and in this blueprint we only showed an example of the most popular one. Every week, a new variation of the Identity Carousel appears, evolves, and dominates the algorithm, only to be replaced by the next creative mutation. The key to survival isn't reinvention once; it's continuous observation. Don't try to predict trends in theory; watch them form in real time.</p>
+          <p>Here's the move:</p>
+          <ol>
+            <li>Open TikTok.</li>
+            <li>Type in "AI video," "your birth month, your..." or "you can only choose one."</li>
+            <li>Filter to see only the most viewed recent posts.</li>
+            <li>Spend ten minutes studying what's blowing up today.</li>
+          </ol>
+          <p>You'll immediately spot new angles, tones, and categories being tested by thousands of creators. Some will flop. Others will explode overnight. Both are valuable; the winners show you what works, and the losers show you what to avoid. Steal ideas shamelessly, not by copying visuals, but by reverse-engineering psychology. Notice which emotions they trigger, which sounds they use, which hooks make people comment. Then use AI to create your own twist on the formula.</p>
+          <div class="callout reveal"><span class="label">Insight</span>Observation is the real ideation tool. The algorithm's explore page is your R&D lab.</div>
+
+          <h3>7.4 Staying Ahead of the Curve</h3>
+          <p>The goal isn't to chase trends; it's to move so fast that you become the next one. When you treat TikTok like your live market feed instead of your entertainment feed, you'll never fall behind. Every scroll becomes competitive research. Every viral video is free inspiration. The creator who watches patterns daily stays permanently early, and permanently profitable.</p>
+          <div class="callout reveal"><span class="label">Creator Note</span>Speed is a creative skill. The faster you adapt, the longer you last.</div>
+
+          <h3>7.5 The Strategic Takeaway</h3>
+          <p>Saturation isn't failure; it's a signal. Every dying trend creates space for the next wave. Creators who understand this cycle become meta-trend operators, people who mine attention before others even see the seam. The Identity Carousel format isn't a trend; it's a content archetype, a reusable engine for identity-driven storytelling. The creators who treat it like infrastructure, not entertainment, will continue to profit from every new iteration.</p>
+          <p><strong>Summary:</strong> Don't try to invent something viral. Analyze what's viral *right now* and be the first to jump on the hype train.</p>
+          <div class="callout reveal"><span class="label">Insight</span>Trends reward the fastest learner, not the first mover.</div>
+        </div>
+      </section>
+      
+      <!-- PAGE 8: Summary & Closing Notes -->
+      <section class="page" data-title="Summary & Closing Notes">
+          <div class="card reveal">
+              <h2>8. Summary & Closing Notes</h2>
+              <h3>8.1 The Core Insight</h3>
+              <p>The AI Identity Carousel isn't a passing trend; it's the prototype for a new content archetype. It merges personalization, curiosity, and automation into one repeatable system that transcends formats and platforms. Every viewer becomes a participant. Every post becomes data. Every scroll becomes validation.</p>
+
+              <h3>8.2 The Creator's Advantage</h3>
+              <p>Creators who master this format aren't chasing viral hits; they're building an infrastructure of influence. By understanding how the loop operates—curiosity, identity, repetition—you can replicate success without reinventing ideas. This is how creators scale attention into equity: by turning a single idea into a machine.</p>
+              <div class="callout reveal"><span class="label">Creator Note</span>You don't need more ideas. You need more outputs of the same one, refined infinitely.</div>
+              
+              <h3>8.3 The Strategic Mindset</h3>
+              <p>Trends are temporary, but frameworks are permanent. The Identity Carousel is both: a viral loop disguised as entertainment and a replicable system for audience capture. As saturation rises and platforms evolve, this blueprint remains a creative compass. Repetition is not failure; it's proof of a system that works.</p>
+              <div class="callout reveal"><span class="label">Insight</span>Treat virality like engineering, not luck.</div>
+
+              <h3>8.4 Looking Ahead</h3>
+              <p>AI-driven short-form creation is entering its next phase: personalized, automated, and emotionally engineered. The Identity Carousel sits at the center of that evolution. Those who learn to operate within it now will lead the next creative wave, while others try to catch up. This isn't just content; it's cultural code, written by machines and curated by humans.</p>
+              
+              <h3>8.5 Final Directive</h3>
+              <p>Study what works today, remix it tomorrow, and publish faster than anyone else. The creator who executes with precision, not perfection, wins the feed. The blueprint ends here, but your system begins.</p>
+          </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Navigation -->
+  <div class="nav-rail" id="navRail">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button class="btn" id="prevBtn" aria-label="Previous Page">← Prev</button>
+      </div>
+      <div class="pager" id="pager" aria-live="polite">Page 1 / 8</div>
+      <div class="nav-right">
+        <button class="btn" id="nextBtn" aria-label="Next Page">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const $ = (s, root = document) => root.querySelector(s);
+      const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+
+      // Elements
+      const welcomeScreen = $('#welcome');
+      const startBtn = $('#startBtn');
+      const progressWrap = $('#progressWrap');
+      const progressFill = $('#progressFill');
+      const progressText = $('#progressText');
+      const pagesContainer = $('#pages');
+      const pages = $$('.page', pagesContainer);
+      const navRail = $('#navRail');
+      const prevBtn = $('#prevBtn');
+      const nextBtn = $('#nextBtn');
+      const pager = $('#pager');
+      
+      const bgVideo = $('#bgVideo');
+
+      // SVG Icons for Video Controls
+      const playIcon = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>`;
+      const pauseIcon = `<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>`;
+      const muteIcon = `<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"></path></svg>`;
+      const unmuteIcon = `<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path></svg>`;
+
+      let currentPageIndex = 0;
+      const totalPages = pages.length;
+
+      // Generic Player Logic
+      function setupPlayer(playerContainer) {
+        const mediaElement = $('video, audio', playerContainer);
+        const playPauseBtn = $('[data-play-pause]', playerContainer);
+        const muteBtn = $('[data-mute]', playerContainer);
+        const progressFillEl = $('[data-progress-fill]', playerContainer);
+        const progressBar = $('[data-progress-bar]', playerContainer);
+
+        if (!mediaElement || !playPauseBtn || !muteBtn || !progressFillEl || !progressBar) return;
+        
+        const isVideo = mediaElement.tagName === 'VIDEO';
+
+        function togglePlay() {
+            if(isVideo) playerContainer.classList.add('video-active');
+            if (mediaElement.paused || mediaElement.ended) {
+                mediaElement.play().catch(e => console.error("Play failed:", e));
+                playPauseBtn.innerHTML = pauseIcon;
+                if (isVideo && mediaElement.id === 'mainVideo') bgVideo.play().catch(e => console.error("BG Play failed:", e));
+            } else {
+                mediaElement.pause();
+                playPauseBtn.innerHTML = playIcon;
+                if (isVideo && mediaElement.id === 'mainVideo') bgVideo.pause();
+            }
+        }
+
+        function toggleMute() {
+            mediaElement.muted = !mediaElement.muted;
+            muteBtn.innerHTML = mediaElement.muted ? muteIcon : unmuteIcon;
+        }
+
+        function updateProgress() {
+            if (mediaElement.duration) {
+                const percent = (mediaElement.currentTime / mediaElement.duration) * 100;
+                progressFillEl.style.width = `${percent}%`;
+            }
+        }
+        
+        function handleMediaEnd() {
+            playPauseBtn.innerHTML = playIcon;
+        }
+
+        function seek(e) {
+            const rect = progressBar.getBoundingClientRect();
+            const percent = Math.min(Math.max(0, e.clientX - rect.left), rect.width) / rect.width;
+            mediaElement.currentTime = percent * mediaElement.duration;
+        }
+
+        playPauseBtn.innerHTML = playIcon;
+        muteBtn.innerHTML = mediaElement.muted ? muteIcon : unmuteIcon;
+        
+        playPauseBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+        muteBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMute(); });
+        
+        if (isVideo) {
+             playerContainer.addEventListener('click', (e) => {
+                if (e.target.closest('.control-btn') || e.target.closest('[data-progress-bar]')) return;
+                togglePlay();
+            });
+        }
+       
+        mediaElement.addEventListener('timeupdate', updateProgress);
+        mediaElement.addEventListener('ended', handleMediaEnd);
+        progressBar.addEventListener('click', seek);
+      }
+
+      $$('[data-video-player], [data-audio-player]').forEach(setupPlayer);
+
+      function updateUI(index) {
+        const percent = Math.round(((index + 1) / totalPages) * 100);
+        progressFill.style.width = `${percent}%`;
+        progressText.textContent = `${percent}% complete`;
+        pager.textContent = `Page ${index + 1} / ${totalPages}`;
+
+        pages.forEach((page, i) => page.classList.toggle('active', i === index));
+        
+        const currentTitle = pages[index].dataset.title || 'AI Carousel Blueprint';
+        document.title = `${currentTitle} — Blueprint`;
+
+        prevBtn.disabled = index === 0;
+        nextBtn.textContent = (index === totalPages - 1) ? 'Finish Blueprint' : 'Next →';
+        nextBtn.setAttribute('aria-label', (index === totalPages - 1) ? 'Finish Blueprint' : 'Next Page');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        $$('.reveal', pages[index]).forEach(el => io.observe(el));
+      }
+
+      function startBlueprint() {
+        welcomeScreen.style.display = 'none';
+        progressWrap.style.display = 'flex';
+        pagesContainer.style.display = 'block';
+        navRail.style.display = 'block';
+        updateUI(0);
+      }
+
+      function finishBlueprint() {
+        welcomeScreen.style.display = 'grid';
+        progressWrap.style.display = 'none';
+        pagesContainer.style.display = 'none';
+        navRail.style.display = 'none';
+        
+        $$('video').forEach(video => {
+            video.pause();
+            video.currentTime = 0;
+        });
+        currentPageIndex = 0;
+      }
+
+      startBtn.addEventListener('click', startBlueprint);
+      prevBtn.addEventListener('click', () => {
+        if (currentPageIndex > 0) updateUI(--currentPageIndex);
+      });
+      nextBtn.addEventListener('click', () => {
+        if (currentPageIndex < totalPages - 1) updateUI(++currentPageIndex);
+        else finishBlueprint();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (pagesContainer.style.display === 'none') return;
+        if (e.key === 'ArrowRight' && !nextBtn.disabled) nextBtn.click();
+        if (e.key === 'ArrowLeft' && !prevBtn.disabled) prevBtn.click();
+      });
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      $$('.reveal').forEach(el => io.observe(el));
+
+      $$('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pre = btn.closest('.prompt-box')?.querySelector('pre');
+          if (pre) {
+            const textArea = document.createElement('textarea');
+            textArea.value = pre.innerText;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+              document.execCommand('copy');
+              btn.textContent = 'Copied!';
+            } catch (err) {
+              btn.textContent = 'Error';
+            }
+            document.body.removeChild(textArea);
+            setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
